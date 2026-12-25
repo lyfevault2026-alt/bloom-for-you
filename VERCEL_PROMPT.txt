@@ -1,0 +1,12 @@
+VERCEL APP PROMPT — BLOOM FOR YOU
+
+Build/deploy the existing static website project exactly as supplied. Do not redesign it or replace its content.
+- Framework: static HTML/CSS/JavaScript (no build step required).
+- Entry file: index.html at the project root.
+- Keep the assets/ folder and all ten JPEG photos with their exact filenames.
+- Deploy the project to Vercel as a public website and return the production URL.
+- Do not convert it into a downloadable HTML file.
+- Preserve responsive mobile layout, working Back/Next navigation, gallery lightbox, YouTube search, and passcode 269.
+- Do not add analytics, forms, accounts, or collect visitor data.
+- Important: the passcode is a casual client-side reveal only, not secure authentication. Do not describe it as secure or private.
+- Test the production URL on mobile width and verify that all ten photos load and the navigation works.
