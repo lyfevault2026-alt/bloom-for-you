@@ -1,75 +1,355 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff1f6"><title>Bloom for You ♡</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1f6">
+<title>Bloom for You ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#f4a9c4;--rose:#d96b96;--ink:#553b48;--cream:#fff9fb;--soft:#ffe7f0;--lilac:#f0e9ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 8%,#fff 0,transparent 28%),linear-gradient(135deg,#fff8fb,#ffeaf2 52%,#f8f0ff);min-height:100vh}
-button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 8%,#fff 0,transparent 28%),linear-gradient(135deg,#fff8fb,#ffeaf2 52%,#f8f0ff);min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
 .wrap{max-width:1050px;margin:auto;padding:22px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 22px}
-.brand{font-family:'Playfair Display',serif;font-size:1.35rem;color:#bd5c83}.pill{background:#fff9;border:1px solid #f3c9d8;border-radius:99px;padding:9px 14px;font-size:.82rem}
-.page{display:none;animation:fade .45s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.brand{font-family:'Playfair Display',serif;font-size:1.35rem;color:#bd5c83}
+.pill{background:#fff9;border:1px solid #f3c9d8;border-radius:99px;padding:9px 14px;font-size:.82rem}
+.page{display:none;animation:fade .45s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .hero{min-height:72vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;border:1px solid #f7d7e3;border-radius:30px;background:linear-gradient(145deg,#fff,#fff0f6 60%,#f5efff);padding:34px;box-shadow:0 18px 60px #b75d7c18}
-.hero:before,.hero:after{content:'✿';position:absolute;color:#f0a9c5;font-size:6rem;opacity:.45}.hero:before{left:5%;top:8%;transform:rotate(-20deg)}.hero:after{right:6%;bottom:6%;transform:rotate(18deg)}
+.hero:before,.hero:after{content:'✿';position:absolute;color:#f0a9c5;font-size:6rem;opacity:.45}
+.hero:before{left:5%;top:8%;transform:rotate(-20deg)}
+.hero:after{right:6%;bottom:6%;transform:rotate(18deg)}
 .eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;color:#bd6a8b;font-weight:700}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:1.02;margin:16px 0;color:#b64e7b}h2{font-size:clamp(2rem,5vw,3rem);margin:0 0 12px}h3{margin:0 0 8px;font-size:1.35rem}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:1.02;margin:16px 0;color:#b64e7b}
+h2{font-size:clamp(2rem,5vw,3rem);margin:0 0 12px}
+h3{margin:0 0 8px;font-size:1.35rem}
 .sub{max-width:560px;line-height:1.8;color:#795b69;margin:0 auto 24px}
-.btn{background:linear-gradient(135deg,#e987ad,#cf6591);color:white;border-radius:999px;padding:13px 22px;font-weight:700;box-shadow:0 8px 20px #d56f982d;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn.alt{background:#fff;color:#b95780;border:1px solid #f0bfd1;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}
-.nav{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px;gap:12px}.dots{display:flex;gap:6px}.dot{height:7px;width:7px;border-radius:99px;background:#edc8d7}.dot.on{width:22px;background:#d96b96}
-.section-head{text-align:center;padding:38px 0 22px}.section-head p{line-height:1.7;color:#816574}
+.btn{background:linear-gradient(135deg,#e987ad,#cf6591);color:white;border-radius:999px;padding:13px 22px;font-weight:700;box-shadow:0 8px 20px #d56f982d;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:#fff;color:#b95780;border:1px solid #f0bfd1;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px;gap:12px}
+.dots{display:flex;gap:6px}
+.dot{height:7px;width:7px;border-radius:99px;background:#edc8d7}
+.dot.on{width:22px;background:#d96b96}
+.section-head{text-align:center;padding:38px 0 22px}
+.section-head p{line-height:1.7;color:#816574}
 .card{background:#ffffffbd;border:1px solid #f4d5e1;border-radius:24px;padding:22px;box-shadow:0 12px 35px #b75d7c10}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.photo{position:relative;overflow:hidden;border-radius:18px;background:#f9dce8;min-height:170px;aspect-ratio:4/5;cursor:pointer}.photo:nth-child(3n+2){transform:translateY(15px)}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .5s}.photo:hover img{transform:scale(1.05)}.photo span{position:absolute;bottom:0;left:0;right:0;padding:28px 12px 12px;color:white;font-size:.8rem;background:linear-gradient(transparent,#3a202c99)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.photo{position:relative;overflow:hidden;border-radius:18px;background:#f9dce8;min-height:170px;aspect-ratio:4/5;cursor:pointer}
+.photo:nth-child(3n+2){transform:translateY(15px)}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .5s}
+.photo:hover img{transform:scale(1.05)}
+.photo span{position:absolute;bottom:0;left:0;right:0;padding:28px 12px 12px;color:white;font-size:.8rem;background:linear-gradient(transparent,#3a202c99)}
 .caption{font-size:.75rem;color:#986b7f;text-align:center;margin-top:12px}
-.letter{max-width:720px;margin:auto;font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.9;background:#fffdfd;padding:clamp(24px,5vw,48px);border-radius:8px 8px 24px 8px;box-shadow:0 12px 35px #b75d7c12;position:relative}.letter:before{content:'♡';position:absolute;right:22px;top:12px;color:#e9a2bd;font-size:2rem}
-.timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px}.memory{padding:20px;border-radius:20px;background:#fff9;border:1px solid #f3d3df}.memory b{color:#c15d86}
-.musicbox{max-width:650px;margin:auto;text-align:center}.searchrow{display:flex;gap:8px;margin:18px 0}.searchrow input{flex:1;min-width:0;border:1px solid #edc5d5;border-radius:99px;padding:13px 16px;background:white;color:var(--ink)}.hint{font-size:.83rem;color:#886b79;line-height:1.6}
-.lock{max-width:390px;margin:26px auto 0}.lock input{width:100%;padding:14px;border:1px solid #edc5d5;border-radius:14px;text-align:center;letter-spacing:.35em;font-size:1.2rem;margin-bottom:10px}
+.letter{max-width:720px;margin:auto;font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.9;background:#fffdfd;padding:clamp(24px,5vw,48px);border-radius:8px 8px 24px 8px;box-shadow:0 12px 35px #b75d7c12;position:relative}
+.letter:before{content:'♡';position:absolute;right:22px;top:12px;color:#e9a2bd;font-size:2rem}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.memory{padding:20px;border-radius:20px;background:#fff9;border:1px solid #f3d3df}
+.memory b{color:#c15d86}
+.bouquet-garden{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.bouquet{border:1px solid #f3c9d8;background:linear-gradient(145deg,#fff,#fff0f6);border-radius:22px;padding:18px 12px;text-align:center;cursor:pointer;transition:.2s;color:var(--ink);box-shadow:0 8px 24px #b75d7c10}
+.bouquet:hover{transform:translateY(-4px);box-shadow:0 12px 28px #b75d7c20}
+.bouquet-art{font-size:3.2rem;line-height:1.5;display:block;filter:drop-shadow(0 5px 5px #d96b9620)}
+.bouquet small{display:block;color:#986b7f;margin-top:5px}
+.bouquet-note{margin:16px auto 0;max-width:650px;min-height:80px;text-align:center;padding:20px;border-radius:18px;background:linear-gradient(135deg,#fff7fb,#fff);border:1px dashed #e9a2bd;line-height:1.8;font-family:'Playfair Display',serif;font-size:1.12rem}
+.song-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.song-card{background:#fff;border:1px solid #f2c9d9;border-radius:18px;padding:15px;text-align:left}
+.song-card b{display:block;margin:5px 0;color:#a84f76}
+.song-card button{margin-top:10px;width:100%;font-size:.85rem}
+.song-card .song-emoji{font-size:1.8rem}
+@media(max-width:650px){.song-list{grid-template-columns:1fr}}
+.musicbox{max-width:650px;margin:auto;text-align:center}
+.searchrow{display:flex;gap:8px;margin:18px 0}
+.searchrow input{flex:1;min-width:0;border:1px solid #edc5d5;border-radius:99px;padding:13px 16px;background:white;color:var(--ink)}
+.hint{font-size:.83rem;color:#886b79;line-height:1.6}
+.lock{max-width:390px;margin:26px auto 0}
+.lock input{width:100%;padding:14px;border:1px solid #edc5d5;border-radius:14px;text-align:center;letter-spacing:.35em;font-size:1.2rem;margin-bottom:10px}
 footer{text-align:center;padding:28px;color:#a77c8f;font-size:.78rem}
-.modal{display:none;position:fixed;inset:0;background:#24141dcc;z-index:9;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal img{max-width:min(92vw,900px);max-height:84vh;object-fit:contain;border-radius:18px}.close{position:absolute;right:20px;top:20px;background:white;border-radius:50%;width:42px;height:42px;font-size:1.4rem;color:#8b4565}
-@media(max-width:650px){.wrap{padding:14px}.gallery{grid-template-columns:repeat(2,1fr);gap:9px}.photo:nth-child(3n+2){transform:none}.timeline{grid-template-columns:1fr}.hero{min-height:68vh;padding:22px}.searchrow{flex-direction:column}.nav .btn{padding:11px 16px}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand">bloom for you ♡</div><div class="pill">a little corner of happy</div></header>
+.modal{display:none;position:fixed;inset:0;background:#24141dcc;z-index:9;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal img{max-width:min(92vw,900px);max-height:84vh;object-fit:contain;border-radius:18px}
+.close{position:absolute;right:20px;top:20px;background:white;border-radius:50%;width:42px;height:42px;font-size:1.4rem;color:#8b4565}
+@media(max-width:650px){
+.wrap{padding:14px}
+.bouquet-garden{grid-template-columns:repeat(2,1fr)}
+.gallery{grid-template-columns:repeat(2,1fr);gap:9px}
+.photo:nth-child(3n+2){transform:none}
+.timeline{grid-template-columns:1fr}
+.hero{min-height:68vh;padding:22px}
+.searchrow{flex-direction:column}
+.nav .btn{padding:11px 16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand">bloom for you ♡</div>
+<div class="pill">a little corner of happy</div>
+</header>
+
 <main>
-<section class="page active" id="p0"><div class="hero"><div><div class="eyebrow">a tiny surprise, made with love</div><h1>For my<br>favourite human.</h1><p class="sub">A little collection of pictures, memories, and reminders that you're appreciated more than you know.</p><div class="lock"><input id="pass" type="password" inputmode="numeric" maxlength="8" placeholder="enter the secret code" aria-label="Passcode"><button class="btn" onclick="unlock()">unlock your surprise ✨</button><p class="hint" id="lockmsg">Hint: the code is a number you already know.</p></div></div></div></section>
-<section class="page" id="p1"><div class="section-head"><div class="eyebrow">chapter one · the photo dump</div><h2>Little snapshots ♡</h2><p>Some moments deserve their own tiny gallery.<br>Tap any photo to see it bigger.</p></div>
-<div class="gallery" id="gallery"></div><p class="caption">a few frames from the camera roll · forever in the memory bank</p></section>
-<section class="page" id="p2"><div class="section-head"><div class="eyebrow">chapter two · the lore</div><h2>Our little timeline</h2><p>Not every memory needs a date to matter.</p></div>
-<div class="timeline"><div class="memory"><b>✿ The throwback era</b><p>Proof that the camera roll has been collecting memories for a while.</p></div><div class="memory"><b>♡ The silly moments</b><p>The random pictures that somehow become the ones we keep.</p></div><div class="memory"><b>☁ The dressed-up days</b><p>When an ordinary day turns into a photo-worthy one.</p></div><div class="memory"><b>✧ The now</b><p>More memories waiting to happen. This is nowhere near the end.</p></div></div></section>
-<section class="page" id="p3"><div class="section-head"><div class="eyebrow">chapter three · a note</div><h2>A little reminder</h2></div>
-<div class="letter">Hey you,<br><br>Just a small reminder that you're genuinely appreciated. Thanks for being part of so many random, funny, chaotic, and wholesome moments. I hope you never forget how much good you bring into the lives around you.<br><br>Here's to more laughs, more pictures we will probably cringe at later, more spontaneous plans, and a whole lot of memories still to come.<br><br>Stay exactly the kind of wonderful human you are.<br><br>Always cheering you on,<br><b>your favourite human ♡</b></div></section>
-<section class="page" id="p4"><div class="section-head"><div class="eyebrow">chapter four · soundtrack</div><h2>Press play on the vibes 🎧</h2><p>Search YouTube for a song and open it in a new tab.</p></div>
-<div class="card musicbox"><div style="font-size:2.5rem">♫ ♡ ♪</div><h3>Pick the soundtrack</h3><div class="searchrow"><input id="song" placeholder="Search a song, artist, or playlist…"><button class="btn" onclick="searchSong()">search on YouTube</button></div><p class="hint">YouTube opens separately so you can choose the version you like. Music playback depends on YouTube and your device settings.</p><button class="btn alt" onclick="window.open('https://www.youtube.com/results?search_query=best+friend+playlist','_blank')">open a best-friend playlist</button></div></section>
-<section class="page" id="p5"><div class="hero" style="min-height:55vh"><div><div class="eyebrow">the end of this page, not the memories</div><h1>More good<br>things ahead.</h1><p class="sub">Thanks for opening this little corner of the internet. Keep this link for whenever you need a smile.</p><button class="btn" onclick="go(1)">revisit the memories ↺</button></div></div></section>
+<section class="page active" id="p0">
+<div class="hero">
+<div>
+<div class="eyebrow">a tiny surprise, made with love</div>
+<h1>For my<br>favourite human.</h1>
+<p class="sub">A little collection of pictures, memories, and reminders that you're appreciated more than you know.</p>
+<div class="lock">
+<input id="pass" type="password" inputmode="numeric" maxlength="8" placeholder="enter the secret code" aria-label="Passcode">
+<button class="btn" onclick="unlock()">unlock your surprise ✨</button>
+<p class="hint" id="lockmsg">Hint: the code is a number you already know.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="p1">
+<div class="section-head">
+<div class="eyebrow">chapter one · the photo dump</div>
+<h2>Little snapshots ♡</h2>
+<p>A few little things that make me smile. ♡<br>Tap any photo for a closer look.</p>
+</div>
+<div class="gallery" id="gallery"></div>
+<p class="caption">little pieces of happiness, all in one place ♡</p>
+</section>
+
+<section class="page" id="p2">
+<div class="section-head">
+<div class="eyebrow">chapter two · the lore</div>
+<h2>Our little timeline</h2>
+<p>Not every memory needs a date to matter.</p>
+</div>
+<div class="timeline">
+<div class="memory"><b>✿ The throwback era</b><p>Proof that the camera roll has been collecting memories for a while.</p></div>
+<div class="memory"><b>♡ The silly moments</b><p>The random pictures that somehow become the ones we keep.</p></div>
+<div class="memory"><b>☁ The dressed-up days</b><p>When an ordinary day turns into a photo-worthy one.</p></div>
+<div class="memory"><b>✧ The now</b><p>More memories waiting to happen. This is nowhere near the end.</p></div>
+</div>
+
+<div class="section-head" style="padding-top:34px">
+<div class="eyebrow">a little flower corner</div>
+<h2>A bouquet for every mood ✿</h2>
+<p>Tap a bouquet to open its little message.</p>
+</div>
+
+<div class="bouquet-garden">
+<button class="bouquet" onclick="showBouquet('💐🌷🩷','If I could send you a little happiness in a bunch of flowers, it would look exactly like this. You deserve all the softest, sweetest things. 🥹💗')">
+<span class="bouquet-art">💐🌷🩷</span><b>For you, always</b><small>a whole lot of affection</small>
+</button>
+<button class="bouquet" onclick="showBouquet('🌸🦋🌸','You make even the most ordinary days feel a little more magical. I hope life is extra gentle with you. 🦋💕')">
+<span class="bouquet-art">🌸🦋🌸</span><b>My sunshine</b><small>for your brightest days</small>
+</button>
+<button class="bouquet" onclick="showBouquet('🌹💌🌹','A tiny reminder that you are so, so special. Never let the world make you forget that. ❤️‍🩹✨')">
+<span class="bouquet-art">🌹💌🌹</span><b>A little love note</b><small>open when you need a smile</small>
+</button>
+<button class="bouquet" onclick="showBouquet('🌷🧸🌷','If hugs could travel through screens, you would be receiving the biggest one right now. 🧸🤍')">
+<span class="bouquet-art">🌷🧸🌷</span><b>Sending hugs</b><small>the warmest virtual squeeze</small>
+</button>
+<button class="bouquet" onclick="showBouquet('🌻💛🌻','You have this lovely way of making things better just by being there. I hope you know how appreciated you are. ☀️💛')">
+<span class="bouquet-art">🌻💛🌻</span><b>Golden heart</b><small>because you deserve the sun</small>
+</button>
+<button class="bouquet" onclick="showBouquet('🪻💜🪻','Here is to more silly laughs, little adventures, and a million reasons to be happy. I am rooting for you, always. 💜🥂')">
+<span class="bouquet-art">🪻💜🪻</span><b>More to come</b><small>our next little chapters</small>
+</button>
+</div>
+<div class="bouquet-note" id="bouquetNote">tap a bouquet, pretty please ♡</div>
+</section>
+
+<section class="page" id="p3">
+<div class="section-head">
+<div class="eyebrow">chapter three · a note</div>
+<h2>A little reminder</h2>
+</div>
+<div class="letter">
+Hey you,<br><br>
+Just a small reminder that you're genuinely appreciated. Thanks for being part of so many random, funny, chaotic, and wholesome moments. I hope you never forget how much good you bring into the lives around you.<br><br>
+Here's to more laughs, more pictures we will probably cringe at later, more spontaneous plans, and a whole lot of memories still to come.<br><br>
+Stay exactly the kind of wonderful human you are.<br><br>
+Always cheering you on,<br>
+<b>your favourite human ♡</b>
+</div>
+</section>
+
+<section class="page" id="p4">
+<div class="section-head">
+<div class="eyebrow">chapter four · soundtrack</div>
+<h2>Press play on the vibes 🎧</h2>
+<p>Search YouTube for a song and open it in a new tab.</p>
+</div>
+<div class="card musicbox">
+<div style="font-size:2.5rem">♫ ♡ ♪</div>
+<h3>A tiny soundtrack for you</h3>
+<p class="hint">Three songs, three little feelings. Tap play and let the music do its thing. 🎧</p>
+
+<div class="song-list">
+<div class="song-card">
+<div class="song-emoji">🤍🎶</div>
+<b>Perfect</b>
+<span class="hint">Ed Sheeran</span>
+<button class="btn" onclick="playPreset('2Vv-BfVoq4g')">play here ♫</button>
+<a href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener" class="hint">open on YouTube ↗</a>
+</div>
+
+<div class="song-card">
+<div class="song-emoji">🌙💗</div>
+<b>Tere Bin</b>
+<span class="hint">Nusrat Fateh Ali Khan (NFAK)</span>
+<button class="btn" onclick="searchSpecificSong('Nusrat Fateh Ali Khan Tere Bin')">find and play ♫</button>
+<a href="https://www.youtube.com/results?search_query=Nusrat+Fateh+Ali+Khan+Tere+Bin" target="_blank" rel="noopener" class="hint">find on YouTube ↗</a>
+</div>
+
+<div class="song-card">
+<div class="song-emoji">🌷✨</div>
+<b>LAAVAN</b>
+<span class="hint">Jasmine Sandlas & Mofusion</span>
+<button class="btn" onclick="playPreset('OxXKDGO-MYQ')">play here ♫</button>
+<a href="https://www.youtube.com/watch?v=OxXKDGO-MYQ" target="_blank" rel="noopener" class="hint">open on YouTube ↗</a>
+</div>
+</div>
+
+<div class="searchrow">
+<input id="song" placeholder="Search any other song…">
+<button class="btn" onclick="searchSong()">search YouTube</button>
+</div>
+
+<div id="playerWrap" style="display:none;margin-top:16px">
+<iframe id="youtubePlayer" title="YouTube music player" width="100%" height="315" style="border:0;border-radius:18px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<p class="hint">YouTube may restrict playback in some browsers or regions. If that happens, use “open on YouTube”. 💗</p>
+</div>
+</section>
+
+<section class="page" id="p5">
+<div class="hero" style="min-height:55vh">
+<div>
+<div class="eyebrow">the end of this page, not the memories</div>
+<h1>More good<br>things ahead.</h1>
+<p class="sub">Thanks for opening this little corner of the internet. Keep this link for whenever you need a smile.</p>
+<button class="btn" onclick="go(1)">revisit the memories ↺</button>
+</div>
+</div>
+</section>
 </main>
-<div class="nav"><button class="btn alt" id="prev" onclick="move(-1)" disabled>← back</button><div class="dots" id="dots"></div><button class="btn" id="next" onclick="move(1)" disabled>next page →</button></div>
-<footer>made with ♡ · bloom for you</footer></div>
-<div class="modal" id="modal" onclick="closeModal()"><button class="close" aria-label="Close">×</button><img id="big" alt="Memory photo"></div>
+
+<div class="nav">
+<button class="btn alt" id="prev" onclick="move(-1)" disabled>← back</button>
+<div class="dots" id="dots"></div>
+<button class="btn" id="next" onclick="move(1)" disabled>next page →</button>
+</div>
+<footer>made with ♡ · bloom for you</footer>
+</div>
+
+<div class="modal" id="modal" onclick="closeModal()">
+<button class="close" aria-label="Close">×</button>
+<img id="big" alt="Memory photo">
+</div>
+
 <script>
 const photos=[
-["assets/memory-01.jpg","A flower-filled frame"],
-["assets/memory-02.jpg","A little camera-roll moment"],
-["assets/memory-03.jpg","A dressed-up day"],
-["assets/memory-04.jpg","A monochrome moment"],
-["assets/memory-05.jpg","The throwback era"],
-["assets/memory-06.jpg","Poolside memories"],
-["assets/memory-07.jpg","A night to remember"],
-["assets/memory-08.jpg","A favourite selfie"],
-["assets/memory-09.jpg","Another happy snapshot"],
-["assets/memory-10.jpg","One for the memory bank"]
+["memory-01.jpg","you make life prettier 🌷"],
+["memory-02.jpg","a little favourite of mine 🩷"],
+["memory-03.jpg","this one deserves a heart 💗"],
+["memory-04.jpg","cutie energy, always ✨"],
+["memory-05.jpg","saving this one forever 🤍"],
+["memory-06.jpg","too many good vibes ☀️"],
+["memory-07.jpg","one for the happy folder 🌙"],
+["memory-08.jpg","you look like a whole mood 🦋"],
+["memory-09.jpg","a tiny dose of serotonin 💌"],
+["memory-10.jpg","just because you're special 💐"]
 ];
+
+// Shuffle the gallery on each visit.
+for(let i=photos.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[photos[i],photos[j]]=[photos[j],photos[i]];
+}
+
 let current=0,unlocked=false;
 const gallery=document.getElementById('gallery');
-photos.forEach(([src,label])=>{const el=document.createElement('div');el.className='photo';el.innerHTML=`<img src="${src}" alt="${label}" loading="lazy"><span>${label}</span>`;el.addEventListener('click',()=>{document.getElementById('big').src=src;document.getElementById('modal').classList.add('open')});gallery.appendChild(el)});
-function unlock(){if(document.getElementById('pass').value==='269'){unlocked=true;go(1);document.getElementById('lockmsg').textContent='Unlocked ♡'}else{document.getElementById('lockmsg').textContent='Not quite — try again ♡'}}
-document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-function go(n){if(n===0||unlocked){current=Math.max(0,Math.min(5,n));document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===current));document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===5;document.getElementById('dots').innerHTML=Array.from({length:6},(_,i)=>`<span class="dot ${i===current?'on':''}"></span>`).join('');window.scrollTo({top:0,behavior:'smooth'})}}
-function move(d){go(current+d)}
-function searchSong(){const q=document.getElementById('song').value.trim();if(q)window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank')}
-function closeModal(){document.getElementById('modal').classList.remove('open')}
-document.getElementById('dots').innerHTML=Array.from({length:6},(_,i)=>`<span class="dot ${i===0?'on':''}"></span>`).join('');
-</script></body></html>
+
+photos.forEach(([src,label])=>{
+const el=document.createElement('div');
+el.className='photo';
+el.innerHTML=`<img src="${src}" alt="${label}" loading="lazy"><span>${label}</span>`;
+el.addEventListener('click',()=>{
+document.getElementById('big').src=src;
+document.getElementById('modal').classList.add('open');
+});
+gallery.appendChild(el);
+});
+
+document.querySelectorAll('.photo img').forEach(img=>{
+img.addEventListener('error',()=>{
+img.style.display='none';
+img.parentElement.style.background='linear-gradient(135deg,#f8cbdc,#f3e6ff)';
+img.parentElement.querySelector('span').textContent+=' · photo file not found';
+});
+});
+
+function showBouquet(art,message){
+document.getElementById('bouquetNote').innerHTML=
+'<div style="font-size:2.2rem;margin-bottom:6px">'+art+'</div>'+message+' ♡';
+}
+
+function playPreset(id){
+document.getElementById('youtubePlayer').src=
+'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+document.getElementById('playerWrap').style.display='block';
+document.getElementById('playerWrap').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function searchSpecificSong(query){
+window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(query),'_blank');
+}
+
+function unlock(){
+if(document.getElementById('pass').value==='269'){
+unlocked=true;
+go(1);
+document.getElementById('lockmsg').textContent='Unlocked ♡';
+}else{
+document.getElementById('lockmsg').textContent='Not quite — try again ♡';
+}
+}
+
+document.getElementById('pass').addEventListener('keydown',e=>{
+if(e.key==='Enter')unlock();
+});
+
+function go(n){
+if(n===0||unlocked){
+current=Math.max(0,Math.min(5,n));
+document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===current));
+document.getElementById('prev').disabled=current===0;
+document.getElementById('next').disabled=current===5;
+document.getElementById('dots').innerHTML=
+Array.from({length:6},(_,i)=>`<span class="dot ${i===current?'on':''}"></span>`).join('');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+}
+
+function move(d){go(current+d);}
+
+function searchSong(){
+const q=document.getElementById('song').value.trim();
+if(q)window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank');
+}
+
+function closeModal(){
+document.getElementById('modal').classList.remove('open');
+}
+
+document.getElementById('dots').innerHTML=
+Array.from({length:6},(_,i)=>`<span class="dot ${i===0?'on':''}"></span>`).join('');
+</script>
+</body>
+</html>
